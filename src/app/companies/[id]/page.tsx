@@ -1,17 +1,15 @@
 import { notFound } from "next/navigation";
-import { CompanyDetail } from "@/features/companies/components/CompanyDetail";
 import { getCompanyByIdUseCase } from "@/features/companies/application/get-company-by-id.use-case";
+import { CompanyDetail } from "@/features/companies/components/CompanyDetail";
 import { parsePositiveIntParam } from "@/lib/routing/parse-positive-int-param";
 
-type CompanyDetailPageProps = {
+type CompanyPageProps = {
   params: Promise<{
     id: string;
   }>;
 };
 
-export default async function CompanyDetailPage({
-  params,
-}: CompanyDetailPageProps) {
+export default async function CompanyPage({ params }: CompanyPageProps) {
   const { id } = await params;
 
   const companyId = parsePositiveIntParam(id);
@@ -28,9 +26,19 @@ export default async function CompanyDetailPage({
     notFound();
   }
 
+  const serverMessage =
+    "Este mensaje fue generado desde el Server Component de companies.";
+
+  const serverRenderedAt = new Date().toLocaleString("es-SV", {
+    dateStyle: "medium",
+    timeStyle: "medium",
+  });
+
   return (
-    <main className="p-8">
-      <CompanyDetail company={company} />
-    </main>
+    <CompanyDetail
+      company={company}
+      serverMessage={serverMessage}
+      serverRenderedAt={serverRenderedAt}
+    />
   );
 }
