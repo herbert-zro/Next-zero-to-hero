@@ -1,9 +1,11 @@
-import { findCompanyById } from "../infrastructure/company.mock-repository";
+// src/features/companies/application/get-company-by-id.use-case.ts
 
-type GetCompanyByIdInput = {
-  id: number;
-};
+import type { Company } from "../domain/company.entity";
+import type { CompanyRepository } from "../domain/company.repository";
 
-export async function getCompanyByIdUseCase({ id }: GetCompanyByIdInput) {
-  return findCompanyById(id);
+export async function getCompanyByIdUseCase(
+  companyRepository: CompanyRepository,
+  id: number,
+): Promise<Company | null> {
+  return companyRepository.findById(id);
 }

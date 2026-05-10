@@ -1,0 +1,1 @@
+export const COMPANIES_REVALIDATE_SECONDS = 60;

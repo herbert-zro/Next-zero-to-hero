@@ -3,15 +3,9 @@ import { CompanyCounter } from "./CompanyCounter";
 
 type CompanyDetailProps = {
   company: Company;
-  serverMessage: string;
-  serverRenderedAt: string;
 };
 
-export function CompanyDetail({
-  company,
-  serverMessage,
-  serverRenderedAt,
-}: CompanyDetailProps) {
+export function CompanyDetail({ company }: CompanyDetailProps) {
   return (
     <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-12">
       <section className="rounded-2xl border border-slate-200 bg-linear-to-br from-white to-slate-50 p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:from-slate-900 dark:to-slate-900/40">
@@ -25,21 +19,6 @@ export function CompanyDetail({
         <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-50">
           {company.name}
         </h1>
-
-        <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-          {serverMessage}
-        </p>
-
-        <dl className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-200 pt-4 text-sm dark:border-slate-800">
-          <div className="flex items-center gap-2">
-            <dt className="text-slate-500 dark:text-slate-400">
-              Renderizado en servidor:
-            </dt>
-            <dd className="font-mono text-slate-900 dark:text-slate-100">
-              {serverRenderedAt}
-            </dd>
-          </div>
-        </dl>
       </section>
 
       <div className="mt-6">
